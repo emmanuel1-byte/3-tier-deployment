@@ -9,10 +9,10 @@ const db = knex({
     database: process.env.DB_NAME || "crud_app",
     user: process.env.DB_USER || "postgres",
     password: process.env.DB_PASSWORD || "",
-    ssl:
-      process.env.NODE_ENV === "production"
-        ? { rejectUnauthorized: false }
-        : false,
+    ssl:{ rejectUnauthorized: false }
+      // process.env.NODE_ENV === "production"
+      //   ? { rejectUnauthorized: false }
+      //   : false,
   },
   pool: {
     min: 2,

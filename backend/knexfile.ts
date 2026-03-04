@@ -9,7 +9,7 @@ const config: { [key: string]: Knex.Config } = {
     connection: {
       host: process.env.DB_HOST || "localhost",
       port: Number(process.env.DB_PORT) || 5432,
-      database: process.env.DB_NAME || "crud_app",
+      database: process.env.DB_NAME || "crud",
       user: process.env.DB_USER || "postgres",
       password: process.env.DB_PASSWORD || "",
     },
@@ -35,6 +35,10 @@ const config: { [key: string]: Knex.Config } = {
     pool: { min: 2, max: 10 },
     migrations: {
       directory: "./src/db/migrations",
+      extension: "ts",
+    },
+    seeds: {
+      directory: "./src/db/seeds",
       extension: "ts",
     },
   },
