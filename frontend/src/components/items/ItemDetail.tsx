@@ -145,11 +145,10 @@ export function ItemDetail({ item, onClose, onEdit, onDelete }: ItemDetailProps)
                 Files ({files.length})
               </h3>
             </div>
-
-            <FileUpload
-              onUpload={(files, onProgress) =>
-                uploadMutation.mutateAsync({ files, onProgress })
-              }
+<FileUpload
+  onUpload={async (files, onProgress) => {
+    await uploadMutation.mutateAsync({ files, onProgress })
+  }}
               loading={uploadMutation.isPending}
             />
 
